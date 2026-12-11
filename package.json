@@ -1,0 +1,17 @@
+{
+  "name": "terraform-service-requests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generic service-request app (S3 website + API Gateway + Lambda + DynamoDB + SQS) with Terraform infrastructure tests, validated against LocalStack",
+  "scripts": {
+    "test:integration": "vitest run tests/integration.test.ts"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.696.0",
+    "@aws-sdk/client-s3": "^3.696.0",
+    "@aws-sdk/client-sqs": "^3.696.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^5.0.4"
+  }
+}
