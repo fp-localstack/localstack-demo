@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service Requests</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f5bea'/><path d='M9 11h14M9 16h14M9 21h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <span>Service Requests</span>
+    </div>
+    <div class="env" id="env" title="API endpoint">connecting…</div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h1>Submit a request</h1>
+      <p class="muted">Tell us what you need. We'll route it to the right team.</p>
+
+      <div id="banner" class="banner" role="alert" hidden></div>
+
+      <form id="request-form" novalidate>
+        <div class="row">
+          <label>Your name
+            <input name="requester" autocomplete="name" required placeholder="Jordan Lee" />
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required placeholder="jordan@example.com" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Category
+            <select name="category" required>
+              <option>IT</option>
+              <option>Facilities</option>
+              <option>Access</option>
+              <option>HR</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Priority
+            <select name="priority" required>
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </label>
+        </div>
+        <label>Subject
+          <input name="subject" maxlength="120" required placeholder="Laptop won't connect to VPN" />
+        </label>
+        <label>Details
+          <textarea name="description" rows="4" placeholder="What happened, what you expected, anything you've already tried."></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" class="ghost" id="fill">Fill sample</button>
+          <button type="submit" id="submit">Submit request</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Recent requests</h2>
+        <button type="button" class="ghost small" id="refresh">Refresh</button>
+      </div>
+      <div id="list-state" class="muted">Loading…</div>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <footer class="foot muted">Static site on S3 · API Gateway → Lambda → DynamoDB + SQS</footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
